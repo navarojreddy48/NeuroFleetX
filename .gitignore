@@ -22,3 +22,10 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Build output and secrets
+target/
+.vite/
+.env
+.env.*
+!.env.example

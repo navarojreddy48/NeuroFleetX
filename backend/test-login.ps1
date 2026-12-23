@@ -1,11 +1,17 @@
-# Test NeuroFleetX Authentication
+﻿# Test NeuroFleetX Authentication
+# Usage: .\test-login.ps1 -Email test@example.com -Password <a test password>
+param(
+    [Parameter(Mandatory)][string]$Email,
+    [Parameter(Mandatory)][string]$Password
+)
+
 $headers = @{'Content-Type'='application/json'}
 
 Write-Host "`n=== Testing NeuroFleetX Backend ===" -ForegroundColor Cyan
 
 # Test 1: Register
 Write-Host "`n1. Registering user..." -ForegroundColor Yellow
-$registerBody = '{"email":"navaroj0923@gmail.com","password":"test123","fullName":"Navaro Test","gender":"Male","role":"FLEET_MANAGER"}'
+$registerBody = @{ email = $Email; password = $Password; fullName = 'Test User'; gender = 'Male'; role = 'FLEET_MANAGER' } | ConvertTo-Json
 
 try {
     $result = Invoke-RestMethod -Uri http://localhost:8081/api/auth/register -Method POST -Headers $headers -Body $registerBody
@@ -16,7 +22,7 @@ try {
 
 # Test 2: Login
 Write-Host "`n2. Testing login..." -ForegroundColor Yellow
-$loginBody = '{"email":"navaroj0923@gmail.com","password":"test123","role":"FLEET_MANAGER"}'
+$loginBody = @{ email = $Email; password = $Password; role = 'FLEET_MANAGER' } | ConvertTo-Json
 
 try {
     $loginResult = Invoke-RestMethod -Uri http://localhost:8081/api/auth/login -Method POST -Headers $headers -Body $loginBody

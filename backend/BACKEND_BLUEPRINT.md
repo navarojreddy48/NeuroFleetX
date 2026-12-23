@@ -74,7 +74,7 @@
 ```properties
 spring.datasource.url=jdbc:mysql://localhost:3306/neurofleet_db
 spring.datasource.username=root
-spring.datasource.password=yourpassword
+spring.datasource.password=${DB_PASSWORD}
 spring.jpa.hibernate.ddl-auto=update
 spring.jpa.show-sql=true
 ```

@@ -114,7 +114,7 @@ Open another terminal and navigate to the backend directory:
 cd backend
 ```
 
-Run the Spring Boot application:
+Set `DB_PASSWORD` and `JWT_SECRET` first (see [backend/README.md](backend/README.md)), then run the Spring Boot application:
 
 ```bash
 mvn spring-boot:run

@@ -24,7 +24,7 @@
 ### Issue: "Unauthorized" or redirect to login
 **Solution**: You need to be logged in
 1. Go to http://localhost:5173/login
-2. Login with: navaroj0923@gmail.com / test123 / Fleet Manager
+2. Log in with your own Fleet Manager account
 3. Then navigate to Route Optimization
 
 ### Issue: Map not displaying 
